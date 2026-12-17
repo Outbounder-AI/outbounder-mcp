@@ -1,12 +1,12 @@
 <div align="center">
 
-# Outbounder MCP
+# Outbounder MCP and skills
 
 **Your outbound workspace. In your AI assistant.**
 
 Research accounts, qualify people, prepare campaigns, review replies, and manage follow-ups with Outbounder’s hosted Model Context Protocol server.
 
-[Outbounder](https://getoutbounder.ai) · [Connect](#connect) · [Example prompts](#try-it) · [Tool reference](#tool-reference) · [Contribute](CONTRIBUTING.md)
+[Outbounder](https://getoutbounder.ai) · [Connect](#connect) · [Skills](#skills) · [Example prompts](#try-it) · [Tool reference](#tool-reference) · [Contribute](CONTRIBUTING.md)
 
 </div>
 
@@ -24,7 +24,58 @@ Research accounts, qualify people, prepare campaigns, review replies, and manage
 
 Outbounder MCP connects your assistant to the companies, people, campaigns, inbox, knowledge base, and follow-up tasks in your Outbounder workspace. Available tools depend on your account’s permissions and workspace setup.
 
-This repository contains **MIT-licensed connection examples and documentation** for the hosted service. The Outbounder backend and server-hosted workflows are not distributed here. An Outbounder account with MCP access is required; the license does not grant hosted-service access or usage credits.
+This repository contains **MIT-licensed skills, connection examples, and documentation** for the hosted service. The Outbounder backend and server-hosted workflows are not distributed here. An Outbounder account with MCP access is required; the license does not grant hosted-service access or usage credits.
+
+## Skills
+
+Seven focused skills turn the MCP tools into repeatable workflows. Each skill is
+an inspectable `SKILL.md` file and can be installed independently.
+
+| Skill | Use it for |
+| --- | --- |
+| [outbounder-company-research](skills/outbounder-company-research/SKILL.md) | Research and score companies. |
+| [outbounder-exhibitor-research](skills/outbounder-exhibitor-research/SKILL.md) | Research an exhibitor roster. |
+| [outbounder-people-qualification](skills/outbounder-people-qualification/SKILL.md) | Find and qualify people. |
+| [outbounder-vortex-follow-up](skills/outbounder-vortex-follow-up/SKILL.md) | Capture and follow up with leads. |
+| [outbounder-campaign-drafting](skills/outbounder-campaign-drafting/SKILL.md) | Prepare campaign copy. |
+| [outbounder-inbox-replies](skills/outbounder-inbox-replies/SKILL.md) | Review and reply to conversations. |
+| [outbounder-performance-review](skills/outbounder-performance-review/SKILL.md) | Review outreach performance. |
+
+### Install
+
+With the [open-source Skills CLI](https://github.com/vercel-labs/skills), choose
+the skills and supported assistant you want to install them for:
+
+```sh
+npx skills add Outbounder-AI/outbounder-mcp
+```
+
+To install just one:
+
+```sh
+npx skills add Outbounder-AI/outbounder-mcp --skill outbounder-company-research
+```
+
+The CLI requires a compatible Node.js version; see its linked documentation for
+current requirements. You can also copy selected folders from `skills/` into your
+assistant's documented skill directory. Preserve existing skills with the same
+name unless you intend to update them.
+
+**Install the skills and [connect the MCP](#connect) separately.** Installing a
+skill does not authenticate to Outbounder or grant workspace access. A skill also
+does not supply browsing or image-reading capabilities.
+
+Company research, exhibitor research, people qualification, and Vortex intake
+fetch their current procedures through `get_workflow_instructions`. Those
+procedures remain hosted by Outbounder. The local skills define routing and
+important task boundaries; they stop the dependent workflow if its required
+instructions are unavailable. Performance review can work with a read-only
+connection. Other skills require the specific read/write tools their task uses;
+inbox drafting can stop at a preview when sending is unavailable.
+
+Try: “Use outbounder-company-research to qualify these accounts against our ICP,”
+or “Use outbounder-performance-review to summarize last month's results.”
+Skill selection and invocation syntax depend on the assistant.
 
 ## Connect
 
