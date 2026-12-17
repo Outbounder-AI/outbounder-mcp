@@ -1,0 +1,5 @@
+# Merge into ~/.codex/config.toml; preserve other servers.
+# Set OUTBOUNDER_MCP_API_KEY in the environment launching Codex.
+[mcp_servers.outbounder]
+url = "https://getoutbounder.ai/api/mcp"
+bearer_token_env_var = "OUTBOUNDER_MCP_API_KEY"
